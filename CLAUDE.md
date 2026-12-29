@@ -17,8 +17,10 @@ my-site/
   settings.yml        name, bio, links, menu, layout, colours, font, protein
   wording.yml         every button label and message on the site
   pages/              about.md, contact.md, about-this-simulation.md
-  projects/           one file per project (type: project or igem)
+  projects/           one file per project (type: project)
+  presentations/      one file per presentation (type: presentation)
   publications/       one file per publication
+  courses/            one file per course (type: course)
   talks-and-awards/   one file per talk or award
   blog/               one file per blog post (type: post)
   images/             pictures (any size; the build resizes them)
@@ -42,9 +44,9 @@ my-site/
 - One Markdown file per item. Details at the top between `---` lines:
   `title, type, date, summary, role, links, image, pdbId, featured`
   (publications also `authors`, `venue`). Only `title`, `type`, `date` are required.
-- `type` decides the menu section: `project` → Research, `igem` → iGEM,
-  `publication` → Publications, `talk` / `award` → Talks & awards,
-  `post` → Blog.
+- `type` decides the menu section: `project` → Projects,
+  `presentation` → Presentations, `publication` → Publications,
+  `course` → Courses, `talk` / `award` → Talks & awards, `post` → Blog.
 - Dates: `2025-10-25`, `2025-10` or `2025`.
 - **Use only facts Farrel has given.** Write `TODO` where something is missing.
   Never invent publications, dates, links, results or quotes.

@@ -107,7 +107,7 @@ export function readDetails(split: Extract<SplitFile, { ok: true }>, msgs: Messa
     msgs.error(parsed.problem.text, parsed.problem.line);
     return { ok: false };
   }
-  // "type: igem # keep": the note is part of the value. Said before the message about the value itself.
+  // "type: course # keep": the note is part of the value. Said before the message about the value itself.
   for (const found of trailingNotes(parsed.root)) msgs.warning(trailingNoteHelp(found), found.line);
   for (const found of curlyQuoted(parsed.root)) msgs.warning(curlyQuotesHelp(found), found.line);
   if (parsed.root === null) return { ok: true, map: null };

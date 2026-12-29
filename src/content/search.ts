@@ -76,7 +76,7 @@ export function htmlToText(html: string): string {
 /**
  * Everything about an item that a visitor might type, apart from its title:
  * summary, role, authors, where it was published, its kind (pass the name the
- * site shows, "iGEM project"; left out, the plain type), its date, its PDB id
+ * site shows, "Project"; left out, the plain type), its date, its PDB id
  * and the text of its page.
  */
 export function itemSearchText(item: SiteItem, typeLabel: string = item.type): string {

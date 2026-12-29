@@ -4,7 +4,7 @@
 // Give it an address of another website, an email address or a file instead,
 // and it is an ordinary link.
 //
-//   <Link to={item.path}>…</Link>            an item, a section ("/igem") or a page ("/about")
+//   <Link to={item.path}>…</Link>            an item, a section ("/courses") or a page ("/about")
 //   <Link to="/about" hash="education">      a heading on a page
 //   <Link to={route.path} view="1UBQ">       the same page with the molecule viewer open
 //

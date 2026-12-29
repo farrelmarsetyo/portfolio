@@ -38,19 +38,22 @@ export type { Asset } from './images.ts';
 export type { Message, MessageLevel } from './messages.ts';
 
 /** The folders that hold one file per item. */
-export const CONTENT_FOLDERS = ['projects', 'publications', 'talks-and-awards', 'blog'] as const;
+export const CONTENT_FOLDERS = ['projects', 'presentations', 'publications', 'courses', 'talks-and-awards', 'blog'] as const;
 
 /** The folder each type of item is usually kept in. */
 const FOLDER_OF_TYPE: Record<ItemType, (typeof CONTENT_FOLDERS)[number]> = {
   project: 'projects',
-  igem: 'projects',
+  presentation: 'presentations',
+  course: 'courses',
   publication: 'publications',
   talk: 'talks-and-awards',
   award: 'talks-and-awards',
   post: 'blog',
 };
 const TYPES_OF_FOLDER: Record<(typeof CONTENT_FOLDERS)[number], ItemType[]> = {
-  projects: ['project', 'igem'],
+  projects: ['project'],
+  presentations: ['presentation'],
+  courses: ['course'],
   publications: ['publication'],
   'talks-and-awards': ['talk', 'award'],
   blog: ['post'],
@@ -336,7 +339,7 @@ export async function loadSite(dirPath: string, options: LoadOptions = {}): Prom
     if (/\.md$/i.test(name) && (PAGE_NAMES as readonly string[]).includes(stem)) continue;
     const guess = closest(stem, PAGE_NAMES);
     new MessageList(messages, `pages/${name}`).warning(
-      `the pages folder holds exactly three pages (${PAGE_NAMES.map((n) => `${n}.md`).join(', ')}), so this file is not on the site.${guess ? ` Did you mean "${guess}.md"?` : ''} A project, publication, talk, award or blog post goes into its own folder instead.`,
+      `the pages folder holds exactly three pages (${PAGE_NAMES.map((n) => `${n}.md`).join(', ')}), so this file is not on the site.${guess ? ` Did you mean "${guess}.md"?` : ''} A project, presentation, publication, course, talk, award or blog post goes into its own folder instead.`,
     );
   }
 
@@ -353,7 +356,7 @@ export async function loadSite(dirPath: string, options: LoadOptions = {}): Prom
           line: draft.image.line,
         })
       : null;
-    // Headings get an id here too, so a link can point at one (/igem/igem-2025/#results).
+    // Headings get an id here too, so a link can point at one (/projects/igem-2025/#results).
     const rendered = await renderBody(draft.body, draft.bodyFirstLine, msgs, true);
     const section = SECTION_OF_TYPE[draft.type];
     items.push({
@@ -498,9 +501,10 @@ export async function loadSite(dirPath: string, options: LoadOptions = {}): Prom
 
   const hasContent: Record<SectionId, boolean> = {
     home: true,
-    research: counts.research > 0,
+    projects: counts.projects > 0,
+    presentations: counts.presentations > 0,
     publications: counts.publications > 0,
-    igem: counts.igem > 0,
+    courses: counts.courses > 0,
     'talks-and-awards': counts['talks-and-awards'] > 0,
     blog: counts.blog > 0,
     about: pages.about.html !== '',
@@ -642,7 +646,7 @@ export async function loadSite(dirPath: string, options: LoadOptions = {}): Prom
       msgs.warning(
         hiddenItem
           ? `the text links to ${link.href}, but that item's menu section "${sectionName(hiddenItem.section)}" is not shown, so the link would lead to "page not found". The words are shown without a link for now.`
-          : `the text links to ${link.href}, but there is no such page on this site, so the link would lead to "page not found". The words are shown without a link for now.${guess ? ` Did you mean "${guess === '/' ? '/' : `${guess}/`}"?` : ''} The address of an item is its menu section and its file name, like /igem/igem-2025/.`,
+          : `the text links to ${link.href}, but there is no such page on this site, so the link would lead to "page not found". The words are shown without a link for now.${guess ? ` Did you mean "${guess === '/' ? '/' : `${guess}/`}"?` : ''} The address of an item is its menu section and its file name, like /projects/igem-2025/.`,
         link.line,
       );
     } else if (hash !== '' && path === '/about' && !anchors.includes(decodeURIComponent(hash))) {
@@ -677,7 +681,7 @@ export async function loadSite(dirPath: string, options: LoadOptions = {}): Prom
     new MessageList(messages, link.file).warning(
       meant !== null
         ? `the text links to "${typed}", which is not a complete address. I'm using "${meant}" for it, because that is the only ${meant.startsWith('files/') ? 'file' : 'page'} with that name. To make this message go away, write ${meant} in the link yourself.`
-        : `the text links to "${typed}", which is not a complete address, so the link would lead to "page not found". The words are shown without a link for now.${guess} For a page of this site, write its address from the top, starting with / (like /igem/igem-2025/). For another website, write the full address starting with https://. For a file in the files folder, write files/name.pdf.`,
+        : `the text links to "${typed}", which is not a complete address, so the link would lead to "page not found". The words are shown without a link for now.${guess} For a page of this site, write its address from the top, starting with / (like /projects/igem-2025/). For another website, write the full address starting with https://. For a file in the files folder, write files/name.pdf.`,
       link.line,
     );
   }

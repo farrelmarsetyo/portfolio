@@ -120,11 +120,12 @@ content:
 
 
 # The names of the kinds of item, as written in the small grey line of a
-# card ("iGEM project · October 2025"). The names on the left are the
+# card ("Project · October 2025"). The names on the left are the
 # words you write after "type:" in a content file.
 types:
   project: Project
-  igem: iGEM project
+  presentation: Presentation
+  course: Course
   publication: Publication
   talk: Talk
   award: Award

@@ -90,7 +90,7 @@ describe("the site's full address", () => {
 
   it('makes full addresses of pages and files, at the top of a domain and in a folder', () => {
     expect(pageUrl('https://name.github.io', '/')).toBe('https://name.github.io/');
-    expect(pageUrl('https://name.github.io/some-repo', '/igem/igem-2025/')).toBe('https://name.github.io/some-repo/igem/igem-2025/');
+    expect(pageUrl('https://name.github.io/some-repo', '/courses/igem-2025/')).toBe('https://name.github.io/some-repo/courses/igem-2025/');
     expect(fileUrl('https://name.github.io', '/', '/img/a-640.webp')).toBe('https://name.github.io/img/a-640.webp');
     expect(fileUrl('https://name.github.io/some-repo', '/some-repo/', '/some-repo/og/site.png')).toBe('https://name.github.io/some-repo/og/site.png');
     // A custom domain in settings.yml while the files were built for a folder: the folder is not doubled.

@@ -10,9 +10,9 @@ import { PrerenderProblem, pageHtml } from './prerenderSite.ts';
 
 const ITEM: PrerenderPage = {
   kind: 'item',
-  sitePath: '/igem/igem-2025/',
+  sitePath: '/courses/igem-2025/',
   file: 'igem/igem-2025/index.html',
-  renderPath: '/igem/igem-2025/',
+  renderPath: '/courses/igem-2025/',
   drawn: true,
   title: 'iGEM 2025 · Test Person',
   description: 'A "quoted" <b>summary</b> & more.',
@@ -30,11 +30,11 @@ describe("a page's own tags in the <head>", () => {
     const head = pageHead(ITEM, { siteName: 'Test Person', address: 'https://name.github.io/some-repo', picture: PICTURE, jsonLd: null });
     expect(head).toContain('<title>iGEM 2025 · Test Person</title>');
     expect(head).toContain('<meta name="description" content="A &quot;quoted&quot; &lt;b&gt;summary&lt;/b&gt; &amp; more." />');
-    expect(head).toContain('<link rel="canonical" href="https://name.github.io/some-repo/igem/igem-2025/" />');
+    expect(head).toContain('<link rel="canonical" href="https://name.github.io/some-repo/courses/igem-2025/" />');
     expect(head).toContain('<meta property="og:type" content="article" />');
     expect(head).toContain('<meta property="og:site_name" content="Test Person" />');
     expect(head).toContain('<meta property="og:title" content="iGEM 2025 · Test Person" />');
-    expect(head).toContain('<meta property="og:url" content="https://name.github.io/some-repo/igem/igem-2025/" />');
+    expect(head).toContain('<meta property="og:url" content="https://name.github.io/some-repo/courses/igem-2025/" />');
     expect(head).toContain('<meta property="og:image" content="https://name.github.io/some-repo/og/igem-2025-12345678.png" />');
     expect(head).toContain('<meta property="og:image:width" content="1200" />');
     expect(head).toContain('<meta property="og:image:height" content="630" />');
@@ -83,7 +83,7 @@ describe('sitemap.xml and robots.txt', () => {
     const xml = sitemapXml([ITEM, VIEW, NOT_FOUND, { ...ITEM, sitePath: '/', file: 'index.html' }], 'https://name.github.io/some-repo');
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml.match(/<loc>/g)).toHaveLength(2);
-    expect(xml).toContain('<loc>https://name.github.io/some-repo/igem/igem-2025/</loc>');
+    expect(xml).toContain('<loc>https://name.github.io/some-repo/courses/igem-2025/</loc>');
     expect(xml).toContain('<loc>https://name.github.io/some-repo/</loc>');
     expect(xml).not.toContain('view');
   });

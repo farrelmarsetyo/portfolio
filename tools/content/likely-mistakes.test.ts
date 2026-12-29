@@ -14,7 +14,7 @@ const item = (details: string, text = 'Some text.') => `---\n${details}\n---\n\n
 describe('likely mistakes: dates', () => {
   it('explains a date it cannot read', async () => {
     const site = await loadTestSite({
-      'projects/igem-2025.md': item('title: iGEM 2025\ntype: igem\ndate: Oct 25'),
+      'projects/igem-2025.md': item('title: iGEM 2025\ntype: course\ndate: Oct 25'),
     });
     const [error] = site.of('error');
     expect(site.of('error')).toHaveLength(1);
@@ -147,7 +147,7 @@ describe('likely mistakes: spaces, tabs, colons and quotes', () => {
 
   it('explains a colon in a title without quotes', async () => {
     const site = await loadTestSite({
-      'projects/igem-2025.md': item('title: iGEM 2025: Gold Medal\ntype: igem\ndate: 2025'),
+      'projects/igem-2025.md': item('title: iGEM 2025: Gold Medal\ntype: course\ndate: 2025'),
     });
     const [error] = site.of('error');
     expect(error.file).toBe('projects/igem-2025.md');
@@ -159,7 +159,7 @@ describe('likely mistakes: spaces, tabs, colons and quotes', () => {
 
   it('accepts the same title once it is in quotes', async () => {
     const site = await loadTestSite({
-      'projects/igem-2025.md': item('title: "iGEM 2025: Gold Medal"\ntype: igem\ndate: 2025'),
+      'projects/igem-2025.md': item('title: "iGEM 2025: Gold Medal"\ntype: course\ndate: 2025'),
     });
     expect(site.of('error')).toEqual([]);
     expect(site.site.items.find((i) => i.slug === 'igem-2025')!.title).toBe('iGEM 2025: Gold Medal');
@@ -231,7 +231,7 @@ describe('likely mistakes: spaces, tabs, colons and quotes', () => {
   it('says so when a note is written after a value instead of on a line of its own', async () => {
     const site = await loadTestSite({
       'projects/a-project.md': item('title: A project # my favourite\ntype: project\ndate: 2025'),
-      'settings.yml': settingsWith('menu-width:', 'menu-width: 320 # a bit wider').replace('    name: iGEM', '    name: iGEM # competition'),
+      'settings.yml': settingsWith('menu-width:', 'menu-width: 320 # a bit wider').replace('    name: Courses', '    name: Courses # competition'),
       'wording.yml': wordingYaml().replace(/^  back: .*$/m, '  back: Back # the arrow'),
     });
     expect(site.of('error')).toEqual([]);
@@ -246,8 +246,8 @@ describe('likely mistakes: spaces, tabs, colons and quotes', () => {
     expect(title.text).toContain('If "my favourite" was a note for yourself, move it to a line of its own that starts with #');
     expect(title.text).toContain('put the whole value in double quotes');
     const settings = site.of('warning', 'settings.yml');
-    const menuName = settings.find((m) => m.text.includes('"iGEM # competition"'))!;
-    expect(menuName.line).toBe(settingsLine('name: iGEM'));
+    const menuName = settings.find((m) => m.text.includes('"Courses # competition"'))!;
+    expect(menuName.line).toBe(settingsLine('name: Courses'));
     expect(menuName.text).toContain('If "competition" was a note for yourself');
     // A number with a note after it: first why, then what is used instead.
     const width = settings.filter((m) => m.line === settingsLine('menu-width:'));
@@ -318,41 +318,41 @@ describe('likely mistakes: spaces, tabs, colons and quotes', () => {
   });
 
   it('points at a menu line that lost its spaces', async () => {
-    const line = settingsLine('name: Research');
-    const site = await loadTestSite({ 'settings.yml': settingsWith('name: Research', 'name: Research') });
+    const line = settingsLine('name: Projects');
+    const site = await loadTestSite({ 'settings.yml': settingsWith('name: Projects', 'name: Projects') });
     const [error] = site.of('error');
     expect(error.line).toBe(line);
-    expect(error.text).toContain('the line "name: Research" starts with no spaces');
+    expect(error.text).toContain('the line "name: Projects" starts with no spaces');
     expect(error.text).toContain('Put 4 spaces at the start of that line');
   });
 
   it('explains a menu block that lost its dash', async () => {
-    const line = settingsLine('- section: igem');
+    const line = settingsLine('- section: courses');
     const site = await loadTestSite({
-      'settings.yml': settingsWith('- section: igem', '    section: igem'),
-      'projects/an-igem.md': item('title: An iGEM year\ntype: igem\ndate: 2024'),
+      'settings.yml': settingsWith('- section: courses', '    section: courses'),
+      'projects/an-igem.md': item('title: An iGEM year\ntype: course\ndate: 2024'),
     });
     expect(site.of('error')).toEqual([]);
     const warnings = site.of('warning', 'settings.yml');
     expect(warnings.map((w) => w.line)).toEqual([line]);
     expect(warnings[0].text).toContain('has a second "section" line, so two blocks have run together');
     expect(warnings[0].text).toContain('A new block has to start with a dash');
-    expect(warnings[0].text).toContain('- section: igem');
+    expect(warnings[0].text).toContain('- section: courses');
     // Both sections are still in the menu, under their own names.
     const menu = site.site.settings.menu;
     expect(menu.find((m) => m.id === 'publications')!.name).toBe('Publications');
-    expect(menu.find((m) => m.id === 'igem')).toMatchObject({ name: 'iGEM', visible: true });
+    expect(menu.find((m) => m.id === 'courses')).toMatchObject({ name: 'Courses', visible: true });
   });
 
   it('explains two name lines in one menu block', async () => {
-    const line = settingsLine('name: Research');
+    const line = settingsLine('name: Projects');
     const site = await loadTestSite({
-      'settings.yml': settingsWith('name: Research', '    name: Research\n    name: Science'),
+      'settings.yml': settingsWith('name: Projects', '    name: Projects\n    name: Science'),
     });
     const [warning] = site.of('warning', 'settings.yml');
     expect(warning.line).toBe(line + 1);
     expect(warning.text).toContain('this block of the menu has two "name" lines');
-    expect(site.site.settings.menu.find((m) => m.id === 'research')!.name).toBe('Science');
+    expect(site.site.settings.menu.find((m) => m.id === 'projects')!.name).toBe('Science');
   });
 
   it('explains a line that lost its two spaces', async () => {
@@ -518,7 +518,7 @@ describe('likely mistakes: content files', () => {
     expect(error.file).toBe('projects/a-project.md');
     expect(error.line).toBe(3);
     expect(error.text).toContain('the type "projects" isn\'t one I know. Did you mean "project"?');
-    expect(error.text).toContain('project, igem, publication, talk, award');
+    expect(error.text).toContain('project, presentation, publication, course, talk, award');
   });
 
   it('explains a missing title', async () => {
@@ -609,7 +609,7 @@ describe('likely mistakes: content files', () => {
 
   it('warns about a link into the molecule viewer whose id cannot be a PDB id', async () => {
     const site = await loadTestSite({
-      'projects/a-project.md': PROJECT + '\nSee [the structure](/view/ubiquitin/) and [this one](/research/?view=1UB), but [this](/view/1ubq/) is fine, and so is [the empty viewer](/view/).\n',
+      'projects/a-project.md': PROJECT + '\nSee [the structure](/view/ubiquitin/) and [this one](/projects/?view=1UB), but [this](/view/1ubq/) is fine, and so is [the empty viewer](/view/).\n',
     });
     const warnings = site.of('warning');
     expect(warnings).toHaveLength(2);
@@ -746,12 +746,12 @@ describe('likely mistakes: spaces and dashes, part two', () => {
 
   it('explains a dash with no space after it', async () => {
     const site = await loadTestSite({
-      'settings.yml': SETTINGS.replace('  - section: research', '  -section: research'),
+      'settings.yml': SETTINGS.replace('  - section: projects', '  -section: projects'),
     });
     const [error] = site.of('error');
-    expect(error.line).toBe(settingsLine('- section: research'));
+    expect(error.line).toBe(settingsLine('- section: projects'));
     expect(error.text).toContain('there is no space after the dash');
-    expect(error.text).toContain('- section: research');
+    expect(error.text).toContain('- section: projects');
   });
 
   it('explains a colon with no space after it', async () => {
@@ -871,7 +871,7 @@ describe('likely mistakes: files with the wrong name or in the wrong place', () 
   it('reads a file whose name ends in .MD', async () => {
     const site = await loadTestSite({ 'projects/shouting.MD': PROJECT.replace('A project', 'Another') });
     expect(site.of('error')).toEqual([]);
-    expect(site.site.items.map((i) => i.path)).toContain('/research/shouting');
+    expect(site.site.items.map((i) => i.path)).toContain('/projects/shouting');
   });
 
   it('takes cv.PDF and CV.pdf as the CV', async () => {
@@ -917,7 +917,7 @@ describe('likely mistakes: files with the wrong name or in the wrong place', () 
     expect(site.of('error')).toEqual([]);
     const [note] = site.of('note', 'publications/a-paper.md');
     expect(note.text).toContain('is in the publications folder, but it says "type: project"');
-    expect(note.text).toContain('shown under "Research"');
+    expect(note.text).toContain('shown under "Projects"');
   });
 });
 
@@ -1027,11 +1027,11 @@ describe('likely mistakes: the rest of the list', () => {
 
   it('a hidden section that has items: they have no page, and a featured one says why', async () => {
     const site = await loadTestSite({
-      'settings.yml': settingsWith('featured:', 'featured:\n  - projects/a-project.md').replace('name: Research\n    show: yes', 'name: Research\n    show: no'),
+      'settings.yml': settingsWith('featured:', 'featured:\n  - projects/a-project.md').replace('name: Projects\n    show: yes', 'name: Projects\n    show: no'),
     });
     expect(site.of('error')).toEqual([]);
-    expect(site.site.settings.menu.find((m) => m.id === 'research')?.visible).toBe(false);
-    expect(site.of('warning', 'settings.yml')[0].text).toContain('its menu section "Research" is not shown');
+    expect(site.site.settings.menu.find((m) => m.id === 'projects')?.visible).toBe(false);
+    expect(site.of('warning', 'settings.yml')[0].text).toContain('its menu section "Projects" is not shown');
     expect(site.site.featured).toEqual([]);
   });
 });
@@ -1248,22 +1248,22 @@ describe('likely mistakes: found on the finished site', () => {
 
   it('a menu block that ran into the line above it', async () => {
     const site = await loadTestSite({
-      'settings.yml': SETTINGS.replace('    show: yes\n  - section: igem', '    show: yes  - section: igem'),
+      'settings.yml': SETTINGS.replace('    show: yes\n  - section: courses', '    show: yes  - section: courses'),
     });
     const [error] = site.of('error', 'settings.yml');
     expect(error.line).toBe(settingsLine('- section: publications') + 2);
-    expect(error.text).toContain('two lines have run together on the line "show: yes  - section: igem"');
-    expect(error.text).toContain('a line break is missing before "- section: igem"');
+    expect(error.text).toContain('two lines have run together on the line "show: yes  - section: courses"');
+    expect(error.text).toContain('a line break is missing before "- section: courses"');
     expect(error.text).toContain('The new line has to start with 2 spaces, then the dash.');
     expect(error.text).not.toContain('double quotes');
   });
 
   it('a menu block pasted into the links: the message points at the pasted block', async () => {
-    const block = '  - section: igem\n    name: iGEM\n    show: yes\n';
+    const block = '  - section: courses\n    name: Courses\n    show: yes\n';
     const site = await loadTestSite({ 'settings.yml': SETTINGS.replace(block, '').replace('menu:\n', `${block}menu:\n`) });
     const [error] = site.of('error', 'settings.yml');
     expect(error.line).toBe(settingsLine('menu:'));
-    expect(error.text).toContain('the line "- section: igem" starts with a dash, but it sits under "links"');
+    expect(error.text).toContain('the line "- section: courses" starts with a dash, but it sits under "links"');
     expect(error.text).toContain(`Cut lines ${error.line} to ${error.line! + 2} and paste them where the other lines that start with a dash are (under "menu:")`);
   });
 

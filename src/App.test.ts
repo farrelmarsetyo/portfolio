@@ -77,7 +77,7 @@ describe('the App rendered on the server', () => {
   });
 
   it('shows a section list at the section address', () => {
-    const section = visibleSections().find((s) => ['research', 'publications', 'igem', 'talks-and-awards'].includes(s.id));
+    const section = visibleSections().find((s) => ['projects', 'presentations', 'publications', 'courses', 'talks-and-awards'].includes(s.id));
     expect(section).toBeDefined();
     if (!section) return;
     const main = mainOf(render(`${section.path}/`));

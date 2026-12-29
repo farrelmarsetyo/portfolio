@@ -81,9 +81,9 @@ describe('the list of commands', () => {
     const { commands, log } = build();
     const pages = commands.filter((command) => command.group === 'pages');
     expect(pages.map((command) => command.title)).toEqual(['Home', 'Research', 'Publications', 'iGEM', 'Talks & awards', 'About', 'Bio', 'Education', 'Contact']);
-    byId(commands, 'page:igem')?.run();
+    byId(commands, 'page:courses')?.run();
     byId(commands, 'page:about#education')?.run();
-    expect(log).toEqual(['go /igem', 'go /about #education']);
+    expect(log).toEqual(['go /courses', 'go /about #education']);
     expect(byId(commands, 'page:about#education')?.detail).toBe('About');
     // Without the About section there are no headings to go to.
     const without = build({ sections: testInput().sections.filter((s) => s.id !== 'about'), aboutHeadings: [] }).commands;

@@ -626,7 +626,7 @@ export function readSettings(source: string | null, ctx: SettingsContext): ReadS
       }
       if (!section || section.value.kind !== 'text' || section.value.value === '') {
         msgs.warning(
-          `this block of the menu has no "section" line, so I don't know which part of the site it is and I'm skipping it. Add a line like  - section: research  . Allowed: ${SECTION_IDS.join(', ')}.`,
+          `this block of the menu has no "section" line, so I don't know which part of the site it is and I'm skipping it. Add a line like  - section: projects  . Allowed: ${SECTION_IDS.join(', ')}.`,
           block.line,
         );
         continue;

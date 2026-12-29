@@ -13,7 +13,7 @@ import { Glyph } from './Glyph';
 import './shared.css';
 
 export interface BackLinkProps {
-  /** Where the link leads when nothing of this site lies behind the page: a section ("/igem") or the start page ("/"). */
+  /** Where the link leads when nothing of this site lies behind the page: a section ("/courses") or the start page ("/"). */
   to: string;
 }
 

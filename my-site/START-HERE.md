@@ -28,8 +28,10 @@ buttons named below.
 | `settings.yml` | Your name, bio, links, the menu, the big cards, widths, typeface, colours, the protein |
 | `wording.yml` | Every button label and message on the site |
 | `pages/` | The text of About, Contact and "About this simulation" |
-| `projects/` | One file per research project or iGEM project |
+| `projects/` | One file per project |
+| `presentations/` | One file per presentation |
 | `publications/` | One file per publication |
+| `courses/` | One file per course |
 | `talks-and-awards/` | One file per talk or award |
 | `blog/` | One file per blog post |
 | `images/` | Pictures. Any size: the site makes the small versions itself |
@@ -86,7 +88,8 @@ up to 25 MB this way.
 ## Fix a typo
 
 1. Find the file the words are in. An item is in `projects`,
-   `publications`, `talks-and-awards` or `blog`; About and Contact are in
+   `presentations`, `publications`, `courses`, `talks-and-awards` or
+   `blog`; About and Contact are in
    `pages`; your name and bio are in `settings.yml`; a button label is
    in `wording.yml`.
 2. Do A: click the file, click the pencil, correct the word (Ctrl+F, on
@@ -99,8 +102,7 @@ site fills them in.
 
 ## Add a project
 
-1. Open `_templates`, click `project.md` (for an iGEM project:
-   `igem.md`).
+1. Open `_templates`, click `project.md`.
 2. Click the copy button at the top right of the file's text: two small
    overlapping squares. (Hold the mouse over it: "Copy raw file".)
 3. Go back to `my-site`, open `projects`, and do B: **Add file**,
@@ -121,15 +123,14 @@ site fills them in.
    text. Leave an empty line between paragraphs.
 7. Click **Commit changes...**, then **Commit changes**.
 
-The project appears in the menu under Research (an iGEM project under
-iGEM), in the list on the start page, and has its own address:
-`/research/muscle-genetics/`.
+The project appears in the menu under Projects, in the list on the start
+page, and has its own address: `/projects/muscle-genetics/`.
 
-Three example files came with the site:
-`projects/example-research-project.md`,
+Three example files came with the site: `projects/example-project.md`,
 `talks-and-awards/example-talk.md` and `blog/example-post.md`. They stay
-off the site while their title says TODO. Don't fill them in as they are, because the file
-name becomes the address (`/research/example-research-project/`). Either
+off the site while their title says TODO. Don't fill them in as they
+are, because the file name becomes the address
+(`/projects/example-project/`). Either
 rename one first (D) and then fill it in, or delete them (D) once you
 have seen how a file looks.
 
@@ -172,6 +173,27 @@ line: `PDF: files/paper.pdf`
 It appears under Talks & awards at
 `/talks-and-awards/genetics-meeting-2026/`. The IISMA award is already
 there as `iisma-award.md`: it only needs the year after `date:`.
+
+## Add a presentation or a course
+
+1. Open `_templates`, click `presentation.md` (for a course:
+   `course.md`), click the copy button (two overlapping squares, top
+   right of the text).
+2. Go back to `my-site`, open `presentations` (for a course: `courses`),
+   and do B: **Add file**, **Create new file**, type a name such as
+   `journal-club-2026.md`. The name becomes part of the web address, so
+   don't change it later.
+3. Paste. Replace each `TODO`: `title`, `date`, and `summary` (for a
+   presentation: what it was and where you gave it; for a course: what
+   it was and who ran it). Leave the `type:` line as it is.
+4. Below the second `---` line, write a sentence or two, or delete the
+   TODO paragraph.
+5. Click **Commit changes...**, then **Commit changes**.
+
+It appears in the menu under Presentations at
+`/presentations/journal-club-2026/` (a course: under Courses at
+`/courses/...`). Each of the two sections shows itself once it has one
+item with a title and a date.
 
 ## Write a blog post
 
@@ -253,8 +275,8 @@ you. To take a picture off, write `TODO` instead of its name.
 2. Each section is a block of three lines. The first starts with a dash:
 
    ```
-     - section: research
-       name: Research
+     - section: projects
+       name: Projects
        show: yes
    ```
 
@@ -531,7 +553,7 @@ Contact.
 | `- first point` | a list entry: a dash and a space |
 | `1. first step` | a numbered entry |
 | `[words to click](https://example.org)` | a link to another website |
-| `[the 2025 project](/igem/igem-2025/)` | a link to a page of this site: section, then file name |
+| `[the 2025 project](/projects/igem-2025/)` | a link to a page of this site: section, then file name |
 | `[my poster](files/poster.pdf)` | a link to a file you uploaded to `files` |
 | `![what it shows](gel-photo.jpg)` | a picture you uploaded to `images` |
 | `TODO` anywhere in a paragraph | keeps that paragraph off the site |

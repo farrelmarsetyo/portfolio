@@ -7,7 +7,7 @@ import type { SiteImage, SiteItem } from '../../content/types';
 export function testItem(over: Partial<SiteItem> & { slug: string }): SiteItem {
   return {
     file: `projects/${over.slug}.md`,
-    section: 'research',
+    section: 'projects',
     type: 'project',
     title: `Title of ${over.slug}`,
     date: { raw: '2025', year: 2025, sortKey: 20250000, display: '2025' },
@@ -20,7 +20,7 @@ export function testItem(over: Partial<SiteItem> & { slug: string }): SiteItem {
     pdbId: null,
     featured: false,
     html: '',
-    path: `/research/${over.slug}`,
+    path: `/projects/${over.slug}`,
     ...over,
   };
 }

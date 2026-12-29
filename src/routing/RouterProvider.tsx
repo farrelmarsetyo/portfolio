@@ -13,8 +13,8 @@ const InitialLocation = createContext<SiteLocation | null>(null);
 
 export interface RouterProviderProps {
   /**
-   * The address to show first, without the site's base path: "/", "/igem/",
-   * "/igem/igem-2025/". It may carry ?view=1UBQ and #heading.
+   * The address to show first, without the site's base path: "/", "/courses/",
+   * "/projects/igem-2025/". It may carry ?view=1UBQ and #heading.
    */
   initialPath?: string;
   children: ReactNode;

@@ -65,7 +65,7 @@ export interface NavTreeViewProps {
   view: TreeView;
   /** What is typed in the filter box. */
   filter: string;
-  /** The page that is open, in content form ("/igem/igem-2025"). */
+  /** The page that is open, in content form ("/projects/igem-2025"). */
   currentPath: string;
   /** The heading in the address, without "#". */
   currentHash: string;

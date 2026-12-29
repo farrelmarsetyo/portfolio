@@ -6,7 +6,7 @@ function item(slug: string, title: string, extra: Partial<SiteItem> = {}): SiteI
   return {
     slug,
     file: `projects/${slug}.md`,
-    section: 'research',
+    section: 'projects',
     type: 'project',
     title,
     date: { raw: '2025', year: 2025, sortKey: 20250000, display: '2025' },
@@ -19,7 +19,7 @@ function item(slug: string, title: string, extra: Partial<SiteItem> = {}): SiteI
     pdbId: null,
     featured: false,
     html: '',
-    path: `/research/${slug}`,
+    path: `/projects/${slug}`,
     ...extra,
   };
 }

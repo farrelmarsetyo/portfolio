@@ -135,7 +135,7 @@ describe('an open item', () => {
     expect(html).toContain('doi.org/10.1/x');
   });
   it('leaves out, without empty labels, everything that is not', () => {
-    const html = at('/research/bare/', createElement(ItemDetail, { item: bare }));
+    const html = at('/projects/bare/', createElement(ItemDetail, { item: bare }));
     expect(html).toContain('A bare item');
     for (const piece of ['<dl', '<dt', '<img', 'item-image', 'rich-text', 'link-list', 'item-detail__summary', 'item-detail__actions', '<ul']) {
       expect(html).not.toContain(piece);
@@ -173,7 +173,7 @@ describe('a list of links', () => {
 });
 
 describe('the content column with the site\'s own content', () => {
-  const categories = visibleSections().filter((entry) => ['research', 'publications', 'igem', 'talks-and-awards'].includes(entry.id));
+  const categories = visibleSections().filter((entry) => ['projects', 'presentations', 'publications', 'courses', 'talks-and-awards'].includes(entry.id));
 
   it('the start page: one heading for the page, the search field, the categories with their numbers', () => {
     const html = page('/');

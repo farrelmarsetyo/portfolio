@@ -7,7 +7,7 @@
  *   router.navigate({ view: '1UBQ' })           same page, open the molecule viewer on that PDB entry
  *   router.navigate({ view: '' })               same page, open the molecule viewer with nothing in it yet
  *   router.navigate({ view: null })             same page, back to Fold mode
- *   router.back('/igem')                        one step back; if the visitor arrived here directly, go to /igem instead
+ *   router.back('/courses')                        one step back; if the visitor arrived here directly, go to /courses instead
  *   useLocation()                               in React: the current SiteLocation (see RouterProvider.tsx)
  *
  * Nothing here touches the browser until start() is called (src/main.tsx does
@@ -21,7 +21,7 @@ import type { LinkTarget, SiteLocation } from './routes';
 export const routes = createRoutes(site, import.meta.env.BASE_URL);
 
 export interface NavigateTarget {
-  /** Content form ("/igem/igem-2025"). Left out: stay on the page that is open. */
+  /** Content form ("/projects/igem-2025"). Left out: stay on the page that is open. */
   path?: string;
   /** A PDB id opens the molecule viewer on that entry, '' opens it empty, null closes it. Left out: keep what it is now. */
   view?: string | null;
@@ -92,7 +92,7 @@ export const router = {
     if (started || typeof window === 'undefined') return;
     started = true;
     readBrowser('load');
-    // "/igem" and "/igem/index.html" are the same page as "/igem/". Write the
+    // "/courses" and "/courses/index.html" are the same page as "/courses/". Write the
     // address the way the site's own links write it, so that a press on the
     // link to the page that is open is recognised as "already here" and adds
     // no step to the Back button. (An address that leads nowhere is left as typed.)

@@ -7,17 +7,17 @@ import type { TreeSection } from './treeModel';
 const MENU: TreeSection[] = [
   { id: 'home', label: 'Home', to: '/', kind: 'none', leaves: [] },
   {
-    id: 'research',
+    id: 'projects',
     label: 'Research',
-    to: '/research',
+    to: '/projects',
     kind: 'items',
     leaves: [
-      { key: 'go-model', label: 'A Gō model of villin', to: '/research/go-model' },
-      { key: 'crispr', label: 'CRISPR screen', to: '/research/crispr' },
-      { key: 'muscle', label: 'Muscle research notes', to: '/research/muscle' },
+      { key: 'go-model', label: 'A Gō model of villin', to: '/projects/go-model' },
+      { key: 'crispr', label: 'CRISPR screen', to: '/projects/crispr' },
+      { key: 'muscle', label: 'Muscle research notes', to: '/projects/muscle' },
     ],
   },
-  { id: 'igem', label: 'iGEM', to: '/igem', kind: 'items', leaves: [{ key: 'igem-2025', label: 'iGEM 2025', to: '/igem/igem-2025' }] },
+  { id: 'courses', label: 'iGEM', to: '/courses', kind: 'items', leaves: [{ key: 'igem-2025', label: 'iGEM 2025', to: '/courses/igem-2025' }] },
   {
     id: 'about',
     label: 'About',
@@ -31,12 +31,12 @@ const MENU: TreeSection[] = [
   { id: 'contact', label: 'Contact', to: '/contact', kind: 'none', leaves: [] },
 ];
 
-const ALL_OPEN = new Set(['research', 'igem', 'about']);
+const ALL_OPEN = new Set(['projects', 'courses', 'about']);
 const labels = (view: ReturnType<typeof viewTree>): string[] => view.sections.flatMap((s) => [s.label, ...(s.open ? s.shown.map((leaf) => `  ${leaf.label}`) : [])]);
 
 describe('the menu without a filter', () => {
   it('shows every section, and the rows of the open ones', () => {
-    const view = viewTree(MENU, { expanded: new Set(['igem']), filter: '' });
+    const view = viewTree(MENU, { expanded: new Set(['courses']), filter: '' });
     expect(view.filtering).toBe(false);
     expect(labels(view)).toEqual(['Home', 'Research', 'iGEM', '  iGEM 2025', 'About', 'Contact']);
     expect(view.sections.map((s) => s.open)).toEqual([false, false, true, false, false]);
@@ -90,8 +90,8 @@ describe('the menu with a filter', () => {
 
   it('finds where Enter leads: the first row that matches', () => {
     const find = (filter: string) => firstMatch(viewTree(MENU, { expanded: ALL_OPEN, filter }), filter);
-    expect(find('crispr')).toEqual({ to: '/research/crispr', hash: undefined });
-    expect(find('igem')).toEqual({ to: '/igem' });
+    expect(find('crispr')).toEqual({ to: '/projects/crispr', hash: undefined });
+    expect(find('igem')).toEqual({ to: '/courses' });
     expect(find('educ')).toEqual({ to: '/about', hash: 'education' });
     expect(find('')).toBeNull();
   });
@@ -99,8 +99,8 @@ describe('the menu with a filter', () => {
 
 describe('which section a page belongs to', () => {
   it('knows items, section pages and headings', () => {
-    expect(sectionOfPath(MENU, '/research/crispr')).toBe('research');
-    expect(sectionOfPath(MENU, '/igem')).toBe('igem');
+    expect(sectionOfPath(MENU, '/projects/crispr')).toBe('projects');
+    expect(sectionOfPath(MENU, '/courses')).toBe('courses');
     expect(sectionOfPath(MENU, '/about')).toBe('about');
   });
 
@@ -108,7 +108,7 @@ describe('which section a page belongs to', () => {
     expect(sectionOfPath(MENU, '/')).toBeNull();
     expect(sectionOfPath(MENU, '/nowhere')).toBeNull();
     // Not fooled by an address that merely starts with the same letters.
-    expect(sectionOfPath(MENU, '/igem-archive')).toBeNull();
+    expect(sectionOfPath(MENU, '/courses-archive')).toBeNull();
   });
 });
 
@@ -140,30 +140,30 @@ describe('showing which part of a label matched', () => {
 });
 
 describe('the arrow keys', () => {
-  const open = visibleRows(viewTree(MENU, { expanded: new Set(['research', 'about']), filter: '' }));
+  const open = visibleRows(viewTree(MENU, { expanded: new Set(['projects', 'about']), filter: '' }));
   const ids = open.map((row) => row.id);
 
   it('lists the rows on screen, top to bottom', () => {
     expect(ids).toEqual([
       'menu--home',
-      'menu--research',
-      'menu--research--go-model',
-      'menu--research--crispr',
-      'menu--research--muscle',
-      'menu--igem',
+      'menu--projects',
+      'menu--projects--go-model',
+      'menu--projects--crispr',
+      'menu--projects--muscle',
+      'menu--courses',
       'menu--about',
       'menu--about--bio',
       'menu--about--education',
       'menu--contact',
     ]);
-    expect(sectionRowId('igem')).toBe('menu--igem');
+    expect(sectionRowId('courses')).toBe('menu--courses');
     expect(leafRowId('about', 'bio')).toBe('menu--about--bio');
   });
 
   it('Down and Up step through the rows and stop at the ends', () => {
-    expect(keyTarget(open, 'menu--home', 'ArrowDown')).toEqual({ kind: 'focus', id: 'menu--research' });
-    expect(keyTarget(open, 'menu--research--muscle', 'ArrowDown')).toEqual({ kind: 'focus', id: 'menu--igem' });
-    expect(keyTarget(open, 'menu--igem', 'ArrowUp')).toEqual({ kind: 'focus', id: 'menu--research--muscle' });
+    expect(keyTarget(open, 'menu--home', 'ArrowDown')).toEqual({ kind: 'focus', id: 'menu--projects' });
+    expect(keyTarget(open, 'menu--projects--muscle', 'ArrowDown')).toEqual({ kind: 'focus', id: 'menu--courses' });
+    expect(keyTarget(open, 'menu--courses', 'ArrowUp')).toEqual({ kind: 'focus', id: 'menu--projects--muscle' });
     expect(keyTarget(open, 'menu--home', 'ArrowUp')).toEqual({ kind: 'none' });
     expect(keyTarget(open, 'menu--contact', 'ArrowDown')).toEqual({ kind: 'none' });
   });
@@ -175,24 +175,24 @@ describe('the arrow keys', () => {
   });
 
   it('Right opens a closed section, then steps into it', () => {
-    expect(keyTarget(open, 'menu--igem', 'ArrowRight')).toEqual({ kind: 'toggle', section: 'igem' });
-    expect(keyTarget(open, 'menu--research', 'ArrowRight')).toEqual({ kind: 'focus', id: 'menu--research--go-model' });
+    expect(keyTarget(open, 'menu--courses', 'ArrowRight')).toEqual({ kind: 'toggle', section: 'courses' });
+    expect(keyTarget(open, 'menu--projects', 'ArrowRight')).toEqual({ kind: 'focus', id: 'menu--projects--go-model' });
     // Nothing to open under Home, and nothing to the right of a row inside a section.
     expect(keyTarget(open, 'menu--home', 'ArrowRight')).toEqual({ kind: 'none' });
-    expect(keyTarget(open, 'menu--research--crispr', 'ArrowRight')).toEqual({ kind: 'none' });
+    expect(keyTarget(open, 'menu--projects--crispr', 'ArrowRight')).toEqual({ kind: 'none' });
   });
 
   it('Left steps out to the section, then closes it', () => {
-    expect(keyTarget(open, 'menu--research--crispr', 'ArrowLeft')).toEqual({ kind: 'focus', id: 'menu--research' });
-    expect(keyTarget(open, 'menu--research', 'ArrowLeft')).toEqual({ kind: 'toggle', section: 'research' });
-    expect(keyTarget(open, 'menu--igem', 'ArrowLeft')).toEqual({ kind: 'none' });
+    expect(keyTarget(open, 'menu--projects--crispr', 'ArrowLeft')).toEqual({ kind: 'focus', id: 'menu--projects' });
+    expect(keyTarget(open, 'menu--projects', 'ArrowLeft')).toEqual({ kind: 'toggle', section: 'projects' });
+    expect(keyTarget(open, 'menu--courses', 'ArrowLeft')).toEqual({ kind: 'none' });
   });
 
   it('does not open or close anything while the filter decides what is open', () => {
     const filtered = visibleRows(viewTree(MENU, { expanded: new Set(), filter: 'crispr' }));
-    expect(filtered.map((row) => row.id)).toEqual(['menu--research', 'menu--research--crispr']);
-    expect(keyTarget(filtered, 'menu--research', 'ArrowLeft')).toEqual({ kind: 'none' });
-    expect(keyTarget(filtered, 'menu--research', 'ArrowRight')).toEqual({ kind: 'focus', id: 'menu--research--crispr' });
+    expect(filtered.map((row) => row.id)).toEqual(['menu--projects', 'menu--projects--crispr']);
+    expect(keyTarget(filtered, 'menu--projects', 'ArrowLeft')).toEqual({ kind: 'none' });
+    expect(keyTarget(filtered, 'menu--projects', 'ArrowRight')).toEqual({ kind: 'focus', id: 'menu--projects--crispr' });
   });
 
   it('does nothing for a row it does not know, and knows its keys', () => {

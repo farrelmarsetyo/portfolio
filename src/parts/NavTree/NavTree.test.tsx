@@ -10,13 +10,13 @@ import type { TreeSection } from './treeModel';
 const MENU: TreeSection[] = [
   { id: 'home', label: 'Home', to: '/', kind: 'none', leaves: [] },
   {
-    id: 'research',
+    id: 'projects',
     label: 'Research',
-    to: '/research',
+    to: '/projects',
     kind: 'items',
     leaves: [
-      { key: 'crispr', label: 'CRISPR screen with a very long title that will not fit', to: '/research/crispr' },
-      { key: 'muscle', label: 'Muscle notes', to: '/research/muscle' },
+      { key: 'crispr', label: 'CRISPR screen with a very long title that will not fit', to: '/projects/crispr' },
+      { key: 'muscle', label: 'Muscle notes', to: '/projects/muscle' },
     ],
   },
   {
@@ -41,7 +41,7 @@ interface Shown {
   hash?: string;
 }
 
-function tree({ expanded = ['research', 'about'], filter = '', path = '/', hash = '' }: Shown = {}): string {
+function tree({ expanded = ['projects', 'about'], filter = '', path = '/', hash = '' }: Shown = {}): string {
   const view = viewTree(MENU, { expanded: new Set(expanded), filter });
   return at(path, <NavTreeView view={view} filter={filter} currentPath={path} currentHash={hash} onToggle={() => undefined} />);
 }
@@ -56,7 +56,7 @@ describe('NavTreeView', () => {
     const html = tree();
     expect(html).toMatch(new RegExp(`^<nav[^>]*aria-label="${wording.menu.label}"`));
     expect(html.match(/<ul/g)).toHaveLength(3);
-    for (const path of ['/', '/research', '/research/crispr', '/research/muscle', '/about', '/contact']) {
+    for (const path of ['/', '/projects', '/projects/crispr', '/projects/muscle', '/about', '/contact']) {
       expect(html).toContain(`href="${routes.hrefFor({ path })}"`);
     }
     expect(html).toContain(`href="${routes.hrefFor({ path: '/about', hash: 'education' })}"`);
@@ -69,8 +69,8 @@ describe('NavTreeView', () => {
     const research = tagWith(html, `aria-label="${fill(wording.menu.branch, { section: 'Research' })}"`);
     expect(research).toContain('<button');
     expect(research).toContain('aria-expanded="false"');
-    expect(research).toContain('aria-controls="menu--research-branch"');
-    expect(tagWith(html, 'id="menu--research-branch"')).toContain('hidden');
+    expect(research).toContain('aria-controls="menu--projects-branch"');
+    expect(tagWith(html, 'id="menu--projects-branch"')).toContain('hidden');
     const about = tagWith(html, `aria-label="${fill(wording.menu.branch, { section: 'About' })}"`);
     expect(about).toContain('aria-expanded="true"');
     expect(tagWith(html, 'id="menu--about-branch"')).not.toContain('hidden');
@@ -96,13 +96,13 @@ describe('NavTreeView', () => {
   });
 
   it('marks the open page, and the section that holds it', () => {
-    const html = tree({ path: '/research/muscle' });
-    expect(tagWith(html, 'id="menu--research--muscle"')).toContain('aria-current="page"');
+    const html = tree({ path: '/projects/muscle' });
+    expect(tagWith(html, 'id="menu--projects--muscle"')).toContain('aria-current="page"');
     expect(html.match(/aria-current=/g)).toHaveLength(1);
     expect(tagWith(html, 'data-holds-current')).toContain('<li');
     // On the section's own page the section row is the open page, not a holder.
-    const section = tree({ path: '/research' });
-    expect(tagWith(section, 'id="menu--research"')).toContain('aria-current="page"');
+    const section = tree({ path: '/projects' });
+    expect(tagWith(section, 'id="menu--projects"')).toContain('aria-current="page"');
     expect(section).not.toContain('data-holds-current');
   });
 
@@ -112,7 +112,7 @@ describe('NavTreeView', () => {
     expect(tagWith(html, 'id="menu--about--education"')).toContain('aria-current="location"');
     expect(tagWith(html, 'id="menu--about--bio"')).not.toContain('aria-current');
     // The same heading name on another page is not marked.
-    expect(tree({ path: '/research', hash: 'education' })).not.toContain('aria-current="location"');
+    expect(tree({ path: '/projects', hash: 'education' })).not.toContain('aria-current="location"');
   });
 
   it('while filtering: only matching rows, the matching part marked, the true numbers kept', () => {
@@ -123,7 +123,7 @@ describe('NavTreeView', () => {
     expect(html).toContain(fill(wording.menu.filteredCount, { shown: 1, count: 2 }));
     // The filter decides what is open: the sign is shown, but it is not a button.
     expect(html).not.toContain('<button');
-    expect(tagWith(html, 'id="menu--research-branch"')).not.toContain('hidden');
+    expect(tagWith(html, 'id="menu--projects-branch"')).not.toContain('hidden');
     // Screen readers hear how many rows match.
     expect(html).toContain(`role="status">${fill(wording.menu.matchesOne, { count: 1 })}</p>`);
   });

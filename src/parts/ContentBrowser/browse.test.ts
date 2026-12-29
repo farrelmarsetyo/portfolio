@@ -5,12 +5,12 @@ import { countBySection, filterItems, isOrder, orderItems, queryAfterNavigation,
 
 const items = [
   testItem({ slug: 'c', title: 'Crispr screen', date: testDate(2025, 10, 25), summary: 'Knock-outs in muscle cells', html: '<p>We used <em>Gō</em> models &amp; gels.</p>' }),
-  testItem({ slug: 'a', title: 'apple genome', date: testDate(2023), section: 'igem', type: 'igem', role: 'Wet Lab Leader' }),
+  testItem({ slug: 'a', title: 'apple genome', date: testDate(2023), section: 'courses', type: 'course', role: 'Wet Lab Leader' }),
   testItem({ slug: 'b', title: 'Breast cancer nanosystems', date: testDate(2024, 3), section: 'publications', type: 'publication', authors: 'Example A, Marsetyo F', venue: 'Journal of Tests' }),
   testItem({ slug: 'd', title: 'Paper 10', date: testDate(2024, 3), section: 'publications', type: 'publication' }),
   testItem({ slug: 'e', title: 'Paper 9', date: testDate(2022), section: 'publications', type: 'publication', pdbId: '1UBQ' }),
 ];
-const textOf = (item: (typeof items)[number]): string => itemSearchText(item, item.type === 'igem' ? 'iGEM project' : item.type === 'publication' ? 'Publication' : 'Project');
+const textOf = (item: (typeof items)[number]): string => itemSearchText(item, item.type === 'course' ? 'Course' : item.type === 'publication' ? 'Publication' : 'Project');
 const slugs = (list: typeof items): string => list.map((item) => item.slug).join('');
 
 describe('htmlToText', () => {
@@ -40,7 +40,7 @@ describe('searching the cards', () => {
   });
   it('looks in the kind of item as the site names it', () => {
     expect(slugs(filterItems(items, 'publication', textOf))).toBe('bde');
-    expect(slugs(filterItems(items, 'igem project', textOf))).toBe('a');
+    expect(slugs(filterItems(items, 'course', textOf))).toBe('a');
   });
   it('looks in the text of the page, without accents and without the tags', () => {
     expect(slugs(filterItems(items, 'go models', textOf))).toBe('c');
@@ -91,8 +91,8 @@ describe('the list under the featured cards', () => {
 describe('counting per category', () => {
   it('counts the items of each section', () => {
     const counts = countBySection(items);
-    expect(counts.get('research')).toBe(1);
-    expect(counts.get('igem')).toBe(1);
+    expect(counts.get('projects')).toBe(1);
+    expect(counts.get('courses')).toBe(1);
     expect(counts.get('publications')).toBe(3);
     expect(counts.get('talks-and-awards')).toBeUndefined();
   });

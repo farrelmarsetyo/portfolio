@@ -2,8 +2,8 @@
 // that shows something.
 //
 //   /                          index.html
-//   /igem/                     igem/index.html             a menu section that is shown
-//   /igem/igem-2025/           igem/igem-2025/index.html   an item of such a section
+//   /courses/                     igem/index.html             a menu section that is shown
+//   /projects/igem-2025/           igem/igem-2025/index.html   an item of such a section
 //   /about/  /contact/         about/index.html ...        the two pages, when shown
 //   /view/  /view/1UBQ/        view/1UBQ/index.html        the molecule viewer: the four proteins that
 //                                                          come with the site and every pdbId an item names
@@ -31,7 +31,7 @@ export type PageCard =
 
 export interface PrerenderPage {
   kind: PageKind;
-  /** The address without the base path, slash at the end: "/", "/igem/", "/view/1UBQ/". */
+  /** The address without the base path, slash at the end: "/", "/courses/", "/view/1UBQ/". */
   sitePath: string;
   /** The file inside the finished site. */
   file: string;

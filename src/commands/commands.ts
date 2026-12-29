@@ -114,7 +114,7 @@ export interface CommandInput {
 
 /** What the commands do. The real ones are below; tests pass their own. */
 export interface CommandActions {
-  /** Open a page of the site (content form: "/igem/igem-2025"), optionally at a heading. */
+  /** Open a page of the site (content form: "/projects/igem-2025"), optionally at a heading. */
   go(path: string, hash?: string): void;
   foldProtein(id: string): void;
   /** Show a PDB entry in the molecule viewer. */

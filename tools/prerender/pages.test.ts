@@ -17,10 +17,10 @@ async function pagesOf(files: Record<string, string | null> = {}, base = '/') {
 describe('the list of pages the build writes', () => {
   it('has one page for the start page, every shown section, every finished item, About and Contact', async () => {
     const { pages, paths } = await pagesOf();
-    expect(paths.slice(0, 7)).toEqual(['/', '/research/', '/publications/', '/about/', '/contact/', '/research/a-project/', '/publications/a-paper/']);
+    expect(paths.slice(0, 7)).toEqual(['/', '/projects/', '/publications/', '/about/', '/contact/', '/projects/a-project/', '/publications/a-paper/']);
     expect(pages.find((page) => page.sitePath === '/')?.file).toBe('index.html');
-    expect(pages.find((page) => page.sitePath === '/research/')?.file).toBe('research/index.html');
-    expect(pages.find((page) => page.sitePath === '/research/a-project/')?.file).toBe('research/a-project/index.html');
+    expect(pages.find((page) => page.sitePath === '/projects/')?.file).toBe('projects/index.html');
+    expect(pages.find((page) => page.sitePath === '/projects/a-project/')?.file).toBe('projects/a-project/index.html');
     expect(pages.find((page) => page.sitePath === '/about/')?.file).toBe('about/index.html');
   });
 
@@ -77,10 +77,10 @@ describe('the list of pages the build writes', () => {
     const by = (path: string) => pages.find((page) => page.sitePath === path);
     expect(by('/')?.title).toBe('Test Person');
     expect(by('/')?.description).toBe('A tagline. A short bio.');
-    expect(by('/research/a-project/')).toMatchObject({ title: 'A project · Test Person', description: 'One sentence.', ogType: 'article', card: { kind: 'item', slug: 'a-project' } });
+    expect(by('/projects/a-project/')).toMatchObject({ title: 'A project · Test Person', description: 'One sentence.', ogType: 'article', card: { kind: 'item', slug: 'a-project' } });
     // No summary: the start of the text, without its heading.
     expect(by('/publications/a-paper/')?.description).toBe('What the paper found.');
-    expect(by('/research/')).toMatchObject({ description: 'Research: A project. Test Person.', card: { kind: 'section', section: 'research' } });
+    expect(by('/projects/')).toMatchObject({ description: 'Projects: A project. Test Person.', card: { kind: 'section', section: 'projects' } });
     // The About page: its text without the headings "Bio" and "Education".
     expect(by('/about/')?.description).toBe('Some words. More words.');
     expect(by('/contact/')?.description).toBe('Write to me.');
@@ -94,7 +94,7 @@ describe('the list of pages the build writes', () => {
   it('keeps a description to a sensible length', async () => {
     const long = PROJECT.replace('summary: One sentence.', `summary: ${'A long sentence about the project that keeps going. '.repeat(12).trim()}`);
     const { pages } = await pagesOf({ 'projects/a-project.md': long });
-    const description = pages.find((page) => page.sitePath === '/research/a-project/')?.description ?? '';
+    const description = pages.find((page) => page.sitePath === '/projects/a-project/')?.description ?? '';
     expect(description.length).toBeLessThanOrEqual(300);
     expect(description.length).toBeGreaterThan(100);
     expect(description.endsWith('.')).toBe(true);

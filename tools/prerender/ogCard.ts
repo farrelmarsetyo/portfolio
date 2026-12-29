@@ -23,7 +23,7 @@ import type { OutlineFont } from './outlineFont.ts';
 import { OG_HEIGHT, OG_WIDTH } from './pageHead.ts';
 
 export interface CardText {
-  /** Small grey line at the top, e.g. "iGEM project · 2025". May be empty. */
+  /** Small grey line at the top, e.g. "Project · 2025". May be empty. */
   label: string;
   /** The large line(s): the name, or the title of the item. */
   title: string;

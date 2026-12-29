@@ -38,9 +38,10 @@ export const DEFAULT_SETTINGS = {
   links: {} as Record<string, string>,
   menu: [
     { section: 'home', name: 'Home', show: true },
-    { section: 'research', name: 'Research', show: true },
+    { section: 'projects', name: 'Projects', show: true },
+    { section: 'presentations', name: 'Presentations', show: true },
     { section: 'publications', name: 'Publications', show: true },
-    { section: 'igem', name: 'iGEM', show: true },
+    { section: 'courses', name: 'Courses', show: true },
     { section: 'talks-and-awards', name: 'Talks & awards', show: true },
     { section: 'blog', name: 'Blog', show: true },
     { section: 'about', name: 'About', show: true },
@@ -201,7 +202,8 @@ export const DEFAULT_WORDING = {
   // The names of the kinds of item, as written on a card.
   types: {
     project: 'Project',
-    igem: 'iGEM project',
+    presentation: 'Presentation',
+    course: 'Course',
     publication: 'Publication',
     talk: 'Talk',
     award: 'Award',

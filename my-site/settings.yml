@@ -87,8 +87,8 @@ links:
 # The sections in the menu, top to bottom. To reorder, move a whole
 # block (the three lines that belong together) up or down.
 #   section: which part of the site this is. Don't change these words.
-#            Allowed: home, research, publications, igem,
-#            talks-and-awards, blog, about, contact
+#            Allowed: home, projects, presentations, publications,
+#            courses, talks-and-awards, blog, about, contact
 #   name:    the word shown in the menu. Allowed: any text.
 #   show:    Allowed: yes, no. "no" hides the section and the pages of
 #            its items, without deleting anything.
@@ -97,14 +97,17 @@ menu:
   - section: home
     name: Home
     show: yes
-  - section: research
-    name: Research
+  - section: projects
+    name: Projects
+    show: yes
+  - section: presentations
+    name: Presentations
     show: yes
   - section: publications
     name: Publications
     show: yes
-  - section: igem
-    name: iGEM
+  - section: courses
+    name: Courses
     show: yes
   - section: talks-and-awards
     name: Talks & awards

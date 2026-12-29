@@ -23,14 +23,17 @@ menu:
   - section: home
     name: Home
     show: yes
-  - section: research
-    name: Research
+  - section: projects
+    name: Projects
+    show: yes
+  - section: presentations
+    name: Presentations
     show: yes
   - section: publications
     name: Publications
     show: yes
-  - section: igem
-    name: iGEM
+  - section: courses
+    name: Courses
     show: yes
   - section: talks-and-awards
     name: Talks & awards

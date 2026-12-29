@@ -18,7 +18,7 @@ import type { MenuSection, SectionId, TextPiece } from '../../content';
 export interface TreeLeaf {
   key: string;
   label: string;
-  /** Address in content form ("/igem/igem-2025", "/about"). */
+  /** Address in content form ("/projects/igem-2025", "/about"). */
   to: string;
   /** A heading on that page. */
   hash?: string;
@@ -107,7 +107,7 @@ export function firstMatch(view: TreeView, filter: string): { to: string; hash?:
   return null;
 }
 
-/** The section a page belongs to: "/igem/igem-2025" and "/igem" give "igem". null for the start page and unknown pages. */
+/** The section a page belongs to: "/projects/igem-2025" and "/projects" give "projects". null for the start page and unknown pages. */
 export function sectionOfPath(sections: readonly TreeSection[], path: string): SectionId | null {
   for (const section of sections) {
     if (section.to === '/') continue;

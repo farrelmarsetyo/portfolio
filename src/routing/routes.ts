@@ -1,11 +1,11 @@
 /**
  * routes.ts: which address shows what.
  * Farrel: you do not need to open this folder. Addresses come from the file
- * names in my-site/ (projects/igem-2025.md is shown at /igem/igem-2025/).
+ * names in my-site/ (projects/igem-2025.md is shown at /projects/igem-2025/).
  *
  *   /                       the start page (featured and recent)
- *   /igem/                  a section's list (research, publications, igem, talks-and-awards, blog)
- *   /igem/igem-2025/        one item
+*   /projects/                 a section's list (projects, presentations, publications, courses, talks-and-awards, blog)
+ *   /projects/igem-2025/        one item
  *   /about/  /contact/      the two pages
  *   anything else           "page not found" (the protein keeps running)
  *
@@ -22,8 +22,8 @@
  *   #education: a heading inside the page.
  *
  * Three ways of writing a place are used in the code:
- *   path   as the content has it: "/", "/igem", "/igem/igem-2025" (item.path, section.path)
- *   href   what goes into a link: base path in front, slash at the end: "/farrel-site/igem/igem-2025/"
+ *   path   as the content has it: "/", "/projects", "/projects/igem-2025" (item.path, section.path)
+ *   href   what goes into a link: base path in front, slash at the end: "/farrel-site/projects/igem-2025/"
  *   SiteLocation   the parsed form: { route, view, hash }
  * This file has no state and never touches the browser, so the prerenderer
  * and the tests can use it as it is.
@@ -67,11 +67,11 @@ export interface Routes {
   readonly base: string;
   /** From the browser's address (base path included) to a location. */
   parse(pathname: string, search?: string, hash?: string): SiteLocation;
-  /** The same for an address written without the base path: "/igem/?view=1UBQ#top". */
+  /** The same for an address written without the base path: "/courses/?view=1UBQ#top". */
   parseSitePath(sitePath: string): SiteLocation;
   /** The address for a link or for history.pushState: base in front, slash at the end. */
   hrefFor(target: LinkTarget): string;
-  /** The address without the base path: "/igem/igem-2025/". */
+  /** The address without the base path: "/projects/igem-2025/". */
   sitePathFor(target: LinkTarget): string;
   /** Every address that shows something, start page first. For the prerenderer and the command palette. */
   all(): Route[];
@@ -120,7 +120,7 @@ export function isPdbId(id: string): boolean {
   return /^[0-9][A-Za-z0-9]{3}$/.test(id);
 }
 
-/** "/igem/igem-2025/" -> "/igem/igem-2025"; "" and "/" -> "/"; "/x/index.html" -> "/x". */
+/** "/projects/igem-2025/" -> "/projects/igem-2025"; "" and "/" -> "/"; "/x/index.html" -> "/x". */
 export function cleanPath(path: string): string {
   let clean = path.startsWith('/') ? path : `/${path}`;
   clean = clean.replace(/\/{2,}/g, '/').replace(/\/index\.html$/i, '/');

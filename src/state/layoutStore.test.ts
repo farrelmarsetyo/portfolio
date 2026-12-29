@@ -50,11 +50,11 @@ describe('layoutStore', () => {
     layoutCommands.collapseAll();
     expect(layoutStore.getState().expanded.size).toBe(0);
     expect(layoutStore.getState().expanded).not.toBe(before);
-    layoutCommands.toggleSection('igem');
-    expect([...layoutStore.getState().expanded]).toEqual(['igem']);
-    layoutCommands.expandSection('igem');
-    expect([...layoutStore.getState().expanded]).toEqual(['igem']);
-    layoutCommands.toggleSection('igem');
+    layoutCommands.toggleSection('courses');
+    expect([...layoutStore.getState().expanded]).toEqual(['courses']);
+    layoutCommands.expandSection('courses');
+    expect([...layoutStore.getState().expanded]).toEqual(['courses']);
+    layoutCommands.toggleSection('courses');
     expect(layoutStore.getState().expanded.size).toBe(0);
     layoutCommands.expandAll();
     expect([...layoutStore.getState().expanded].sort()).toEqual([...layoutCommands.expandableSections()].sort());

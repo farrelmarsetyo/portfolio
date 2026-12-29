@@ -133,7 +133,7 @@ function isExternal(href: string): boolean {
   return /^https?:\/\//i.test(href);
 }
 
-/** "/about/" or "/igem/igem-2025": another page of this site, written from the top. */
+/** "/about/" or "/projects/igem-2025": another page of this site, written from the top. */
 function isSitePage(href: string): boolean {
   return href.startsWith('/') && !href.startsWith('//');
 }

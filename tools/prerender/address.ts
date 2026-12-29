@@ -127,7 +127,7 @@ export function decideAddress(settingsAddress: string | null, env: Env): SiteAdd
   return { address: null, from: null, notes };
 }
 
-/** The full address of a page: pageUrl("https://x.io/repo", "/igem/") -> "https://x.io/repo/igem/". */
+/** The full address of a page: pageUrl("https://x.io/repo", "/courses/") -> "https://x.io/repo/courses/". */
 export function pageUrl(address: string, sitePath: string): string {
   return `${address}${sitePath.startsWith('/') ? sitePath : `/${sitePath}`}`;
 }

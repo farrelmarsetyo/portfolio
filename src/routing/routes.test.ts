@@ -9,17 +9,17 @@ const content = {
     name: 'Ada Example',
     menu: [
       { id: 'home', name: 'Home', visible: true, path: '/', count: 3 },
-      { id: 'research', name: 'Research', visible: true, path: '/research', count: 1 },
+      { id: 'projects', name: 'Research', visible: true, path: '/projects', count: 1 },
       { id: 'publications', name: 'Papers', visible: false, path: '/publications', count: 1 },
-      { id: 'igem', name: 'iGEM', visible: true, path: '/igem', count: 1 },
+      { id: 'courses', name: 'iGEM', visible: true, path: '/courses', count: 1 },
       { id: 'talks-and-awards', name: 'Talks & awards', visible: false, path: '/talks-and-awards', count: 0 },
       { id: 'about', name: 'About me', visible: true, path: '/about', count: 2 },
       { id: 'contact', name: 'Contact', visible: false, path: '/contact', count: 0 },
     ],
   },
   items: [
-    { slug: 'igem-2025', section: 'igem', title: 'iGEM 2025', path: '/igem/igem-2025' },
-    { slug: 'crispr screen', section: 'research', title: 'A CRISPR screen', path: '/research/crispr screen' },
+    { slug: 'igem-2025', section: 'courses', title: 'iGEM 2025', path: '/courses/igem-2025' },
+    { slug: 'crispr screen', section: 'projects', title: 'A CRISPR screen', path: '/projects/crispr screen' },
     { slug: 'hidden-paper', section: 'publications', title: 'A paper', path: '/publications/hidden-paper' },
   ],
   wording: {
@@ -34,10 +34,10 @@ describe('small helpers', () => {
   it('cleans paths: one leading slash, none at the end, no index.html', () => {
     expect(cleanPath('')).toBe('/');
     expect(cleanPath('/')).toBe('/');
-    expect(cleanPath('igem')).toBe('/igem');
-    expect(cleanPath('/igem/')).toBe('/igem');
-    expect(cleanPath('/igem//igem-2025///')).toBe('/igem/igem-2025');
-    expect(cleanPath('/igem/index.html')).toBe('/igem');
+    expect(cleanPath('courses')).toBe('/courses');
+    expect(cleanPath('/courses/')).toBe('/courses');
+    expect(cleanPath('/courses//igem-2025///')).toBe('/courses/igem-2025');
+    expect(cleanPath('/courses/index.html')).toBe('/courses');
     expect(cleanPath('/index.html')).toBe('/');
   });
 
@@ -65,27 +65,27 @@ describe.each(['/', '/farrel-site/'])('routes under base %s', (base) => {
   it('reads every kind of address, with and without the slash at the end', () => {
     for (const slash of ['', '/']) {
       expect(routes.parse(`${bare}/`).route).toEqual({ kind: 'home', path: '/' });
-      expect(routes.parse(`${bare}/igem${slash}`).route).toEqual({ kind: 'section', path: '/igem', section: 'igem' });
-      expect(routes.parse(`${bare}/igem/igem-2025${slash}`).route).toEqual({ kind: 'item', path: '/igem/igem-2025', section: 'igem', slug: 'igem-2025' });
+      expect(routes.parse(`${bare}/courses${slash}`).route).toEqual({ kind: 'section', path: '/courses', section: 'courses' });
+      expect(routes.parse(`${bare}/courses/igem-2025${slash}`).route).toEqual({ kind: 'item', path: '/courses/igem-2025', section: 'courses', slug: 'igem-2025' });
       expect(routes.parse(`${bare}/about${slash}`).route).toEqual({ kind: 'page', path: '/about', page: 'about' });
     }
-    expect(routes.parse(`${bare}/igem/index.html`).route.kind).toBe('section');
+    expect(routes.parse(`${bare}/courses/index.html`).route.kind).toBe('section');
     // The base path itself without its slash is the start page too.
     if (bare !== '') expect(routes.parse(bare).route.kind).toBe('home');
   });
 
   it('writes addresses with the base in front and a slash at the end', () => {
     expect(routes.hrefFor({ path: '/' })).toBe(`${bare}/`);
-    expect(routes.hrefFor({ path: '/igem' })).toBe(`${bare}/igem/`);
-    expect(routes.hrefFor({ path: '/igem/igem-2025/' })).toBe(`${bare}/igem/igem-2025/`);
+    expect(routes.hrefFor({ path: '/courses' })).toBe(`${bare}/courses/`);
+    expect(routes.hrefFor({ path: '/courses/igem-2025/' })).toBe(`${bare}/courses/igem-2025/`);
     expect(routes.hrefFor({ path: '/about', hash: 'education' })).toBe(`${bare}/about/#education`);
     expect(routes.hrefFor({ path: '/about', view: '1ubq', hash: 'education' })).toBe(`${bare}/about/?view=1UBQ#education`);
-    expect(routes.sitePathFor({ path: '/igem/igem-2025' })).toBe('/igem/igem-2025/');
+    expect(routes.sitePathFor({ path: '/courses/igem-2025' })).toBe('/courses/igem-2025/');
   });
 
   it('round-trips every known address', () => {
     const all = routes.all();
-    expect(all.map((route) => route.path)).toEqual(['/', '/research', '/igem', '/about', '/igem/igem-2025', '/research/crispr screen']);
+    expect(all.map((route) => route.path)).toEqual(['/', '/projects', '/courses', '/about', '/courses/igem-2025', '/projects/crispr screen']);
     for (const route of all) {
       for (const view of [null, '1UBQ']) {
         for (const hash of ['', 'bio']) {
@@ -99,13 +99,13 @@ describe.each(['/', '/farrel-site/'])('routes under base %s', (base) => {
   });
 
   it('handles a file name with a space in it', () => {
-    const href = routes.hrefFor({ path: '/research/crispr screen' });
-    expect(href).toBe(`${bare}/research/crispr%20screen/`);
+    const href = routes.hrefFor({ path: '/projects/crispr screen' });
+    expect(href).toBe(`${bare}/projects/crispr%20screen/`);
     expect(routes.parse(href).route).toMatchObject({ kind: 'item', slug: 'crispr screen' });
   });
 
   it('answers "not found" for unknown addresses, hidden sections and their items', () => {
-    for (const path of ['/nowhere', '/igem/igem-1999', '/publications', '/publications/hidden-paper', '/contact', '/talks-and-awards', '/viewer', '/view/1UBQ/more']) {
+    for (const path of ['/nowhere', '/courses/igem-1999', '/publications', '/publications/hidden-paper', '/contact', '/talks-and-awards', '/viewer', '/view/1UBQ/more']) {
       const place = routes.parse(`${bare}${path}/`);
       expect(place.route).toEqual({ kind: 'not-found', path: cleanPath(path) });
     }
@@ -115,7 +115,7 @@ describe.each(['/', '/farrel-site/'])('routes under base %s', (base) => {
 
   it('reads ?view= on any address and /view/ID as the start page with the viewer', () => {
     expect(routes.parse(`${bare}/`, '?view=1ubq')).toEqual({ route: { kind: 'home', path: '/' }, view: '1UBQ', hash: '' });
-    expect(routes.parse(`${bare}/igem/igem-2025/`, '?view=1YRF', '#top')).toMatchObject({ route: { kind: 'item' }, view: '1YRF', hash: 'top' });
+    expect(routes.parse(`${bare}/courses/igem-2025/`, '?view=1YRF', '#top')).toMatchObject({ route: { kind: 'item' }, view: '1YRF', hash: 'top' });
     expect(routes.parse(`${bare}/view/1ubq`)).toEqual({ route: { kind: 'home', path: '/' }, view: '1UBQ', hash: '' });
     expect(routes.parse(`${bare}/view/1ubq/`)).toEqual({ route: { kind: 'home', path: '/' }, view: '1UBQ', hash: '' });
     // Written back in the usual form.
@@ -137,7 +137,7 @@ describe.each(['/', '/farrel-site/'])('routes under base %s', (base) => {
     for (const search of ['?view', '?view=', '?view=%20']) {
       expect(routes.parse(`${bare}/`, search)).toEqual({ route: { kind: 'home', path: '/' }, view: EMPTY_VIEW, hash: '' });
     }
-    expect(routes.parse(`${bare}/igem/`, '?view').view).toBe(EMPTY_VIEW);
+    expect(routes.parse(`${bare}/courses/`, '?view').view).toBe(EMPTY_VIEW);
     expect(routes.parse(`${bare}/view`)).toEqual({ route: { kind: 'home', path: '/' }, view: EMPTY_VIEW, hash: '' });
     expect(routes.parse(`${bare}/view/`)).toEqual({ route: { kind: 'home', path: '/' }, view: EMPTY_VIEW, hash: '' });
     // Something that cannot be an id at all is never written back into an address: the empty viewer explains what an id is.
@@ -146,8 +146,8 @@ describe.each(['/', '/farrel-site/'])('routes under base %s', (base) => {
     expect(routes.parse(`${bare}/view/`, '?view=1ubq').view).toBe('1UBQ');
     // Written back in one form, and read back as the same thing.
     expect(routes.hrefFor({ path: '/', view: EMPTY_VIEW })).toBe(`${bare}/view/`);
-    expect(routes.hrefFor({ path: '/igem', view: EMPTY_VIEW, hash: 'top' })).toBe(`${bare}/igem/?view#top`);
-    expect(routes.parseSitePath('/igem/?view#top')).toMatchObject({ route: { kind: 'section' }, view: EMPTY_VIEW, hash: 'top' });
+    expect(routes.hrefFor({ path: '/courses', view: EMPTY_VIEW, hash: 'top' })).toBe(`${bare}/courses/?view#top`);
+    expect(routes.parseSitePath('/courses/?view#top')).toMatchObject({ route: { kind: 'section' }, view: EMPTY_VIEW, hash: 'top' });
     expect(routes.hrefFor({ path: '/', view: null })).toBe(`${bare}/`);
     // A link target with an id that cannot be written is a link without the viewer.
     expect(routes.hrefFor({ path: '/', view: '<b>' })).toBe(`${bare}/`);
@@ -155,15 +155,15 @@ describe.each(['/', '/farrel-site/'])('routes under base %s', (base) => {
 
   it('names the browser tab after the page', () => {
     expect(routes.titleFor(routes.parse(`${bare}/`))).toBe('Ada Example');
-    expect(routes.titleFor(routes.parse(`${bare}/igem/`))).toBe('iGEM | Ada Example');
-    expect(routes.titleFor(routes.parse(`${bare}/igem/igem-2025/`))).toBe('iGEM 2025 | Ada Example');
+    expect(routes.titleFor(routes.parse(`${bare}/courses/`))).toBe('iGEM | Ada Example');
+    expect(routes.titleFor(routes.parse(`${bare}/courses/igem-2025/`))).toBe('iGEM 2025 | Ada Example');
     expect(routes.titleFor(routes.parse(`${bare}/about/`))).toBe('About me | Ada Example');
     expect(routes.titleFor(routes.parse(`${bare}/nowhere/`))).toBe('Page not found | Ada Example');
   });
 
   it('names the browser tab after the structure while the molecule viewer is shown', () => {
     expect(routes.titleFor(routes.parse(`${bare}/`, '?view=1ubq'))).toBe('1UBQ in the viewer | Ada Example');
-    expect(routes.titleFor(routes.parse(`${bare}/igem/igem-2025/`, '?view=4HHB'))).toBe('4HHB in the viewer | Ada Example');
+    expect(routes.titleFor(routes.parse(`${bare}/courses/igem-2025/`, '?view=4HHB'))).toBe('4HHB in the viewer | Ada Example');
     expect(routes.titleFor(routes.parse(`${bare}/view/1ubq/`))).toBe('1UBQ in the viewer | Ada Example');
     expect(routes.titleFor(routes.parse(`${bare}/`, '?view'))).toBe('Molecule viewer | Ada Example');
     // Text that cannot be a PDB id is not called an entry in the tab.
@@ -177,8 +177,8 @@ describe.each(['/', '/farrel-site/'])('routes under base %s', (base) => {
 describe('base path', () => {
   it('does not mistake an address outside the base for one of the site', () => {
     const routes = routesAt('/farrel-site/');
-    expect(routes.parse('/igem/').route.kind).toBe('not-found');
-    expect(routes.parse('/farrel-site-2/igem/').route.kind).toBe('not-found');
+    expect(routes.parse('/courses/').route.kind).toBe('not-found');
+    expect(routes.parse('/farrel-site-2/courses/').route.kind).toBe('not-found');
     expect(routes.parse('/').route.kind).toBe('not-found');
   });
 

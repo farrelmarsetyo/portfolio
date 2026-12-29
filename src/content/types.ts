@@ -12,9 +12,10 @@ export type { Wording };
 /** The menu sections, in their default order. */
 export const SECTION_IDS = [
   'home',
-  'research',
+  'projects',
+  'presentations',
   'publications',
-  'igem',
+  'courses',
   'talks-and-awards',
   'blog',
   'about',
@@ -23,11 +24,11 @@ export const SECTION_IDS = [
 export type SectionId = (typeof SECTION_IDS)[number];
 
 /** What an item can be. Written as `type:` at the top of a content file. */
-export const ITEM_TYPES = ['project', 'igem', 'publication', 'talk', 'award', 'post'] as const;
+export const ITEM_TYPES = ['project', 'presentation', 'publication', 'course', 'talk', 'award', 'post'] as const;
 export type ItemType = (typeof ITEM_TYPES)[number];
 
 /** The sections that list items (the others are single pages). */
-export const ITEM_SECTION_IDS = ['research', 'publications', 'igem', 'talks-and-awards', 'blog'] as const satisfies readonly SectionId[];
+export const ITEM_SECTION_IDS = ['projects', 'presentations', 'publications', 'courses', 'talks-and-awards', 'blog'] as const satisfies readonly SectionId[];
 export type ItemSectionId = (typeof ITEM_SECTION_IDS)[number];
 
 /** Is this one of the sections that list items? */
@@ -37,8 +38,9 @@ export function isItemSectionId(id: string): id is ItemSectionId {
 
 /** The type decides the section, whichever folder the file is in. */
 export const SECTION_OF_TYPE: Record<ItemType, ItemSectionId> = {
-  project: 'research',
-  igem: 'igem',
+  project: 'projects',
+  presentation: 'presentations',
+  course: 'courses',
   publication: 'publications',
   talk: 'talks-and-awards',
   award: 'talks-and-awards',
@@ -62,7 +64,7 @@ export interface MenuSection {
   name: string;
   /** False when `show: no`, or when the section has nothing finished in it. */
   visible: boolean;
-  /** Route of the section, e.g. "/" for home or "/igem". */
+  /** Route of the section, e.g. "/" for home or "/courses". */
   path: string;
   /** How many things the section holds (items, About headings, contact links). */
   count: number;
@@ -168,7 +170,7 @@ export interface SiteItem {
   featured: boolean;
   /** The text under the details, as HTML. May be empty. */
   html: string;
-  /** The item's own route, e.g. "/igem/igem-2025". */
+  /** The item's own route, e.g. "/projects/igem-2025". */
   path: string;
 }
 

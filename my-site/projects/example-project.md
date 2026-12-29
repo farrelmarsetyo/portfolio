@@ -14,4 +14,4 @@ links:
   Code: TODO
 ---
 
-TODO: describe a research project here.
+TODO: describe a project here.

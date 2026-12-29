@@ -15,7 +15,7 @@ import './NavTreeRow.css';
 export interface NavTreeRowProps {
   /** The id of the row's link in the page (the arrow keys look rows up by it). */
   id?: string;
-  /** Where the row leads, in content form ("/igem", "/igem/igem-2025", "/about"). */
+  /** Where the row leads, in content form ("/courses", "/projects/igem-2025", "/about"). */
   to: string;
   /** A heading on that page. */
   hash?: string;

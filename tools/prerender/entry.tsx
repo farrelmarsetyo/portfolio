@@ -9,7 +9,7 @@ import { App } from '../../src/App';
 // The site's own table of addresses: the list of pages to write is made from it (pages.ts).
 export { routes } from '../../src/routing';
 
-/** The HTML that belongs inside <div id="root"> for an address without the base path ("/igem/"). */
+/** The HTML that belongs inside <div id="root"> for an address without the base path ("/courses/"). */
 export function render(initialPath: string): string {
   return renderToString(
     <StrictMode>

@@ -628,7 +628,7 @@ function diagnose(source: string, problems: RawProblem[], nameOf: (key: string) 
           `Replace them with straight ones (on a phone, hold the quote key and pick the straight one), like this: ${key}: "${curly[1].trim().replace(/"/g, '\\"')}"`,
       };
     }
-    // "show: yes  - section: igem": the next line of a list ended up at the end of this one.
+    // "show: yes  - section: courses": the next line of a list ended up at the end of this one.
     const joined = key !== null ? /^(.*?\S)\s+(-\s+[A-Za-z][\w-]*:(?:\s.*)?)$/.exec(value) : null;
     if (key !== null && joined) {
       let sibling = previousContentLine(lines, index + 1);
@@ -665,7 +665,7 @@ function diagnose(source: string, problems: RawProblem[], nameOf: (key: string) 
   const slip = knownSlip(lines, index);
   if (slip) return slip;
 
-  // 4b. A list entry ("- section: igem") straight after "name: value" lines
+  // 4b. A list entry ("- section: courses") straight after "name: value" lines
   // that are not a list: a block pasted into the wrong group. The library
   // points at the last good line; the line to look at is the one with the dash.
   for (const at of [index, nextContentLine(lines, index)]) {

@@ -111,10 +111,10 @@ describe('the preview pictures', () => {
   it('are 1200 x 630 PNG files, one for the site, one per section and one per item, kept between builds', async () => {
     const { site } = await loadTestSite();
     const cacheDir = mkdtempSync(join(tmpdir(), 'site-og-'));
-    const cards = [{ kind: 'site' }, { kind: 'section', section: 'research' }, { kind: 'item', slug: 'a-project' }, { kind: 'site' }] as const;
+    const cards = [{ kind: 'site' }, { kind: 'section', section: 'projects' }, { kind: 'item', slug: 'a-project' }, { kind: 'site' }] as const;
     const options = { site, root: ROOT, font: outlineFont(site.settings.font, ROOT), host: 'name.github.io', pictureFiles: new Map<string, string>(), cacheDir };
     const first = await makeOgPictures(cards, options);
-    expect([...first.keys()]).toEqual(['site', 'section-research', 'a-project']);
+    expect([...first.keys()]).toEqual(['site', 'section-projects', 'a-project']);
     for (const picture of first.values()) {
       const meta = await sharp(picture.bytes).metadata();
       expect([meta.format, meta.width, meta.height]).toEqual(['png', OG_WIDTH, OG_HEIGHT]);
@@ -138,10 +138,10 @@ describe('the preview pictures', () => {
     const { site } = await loadTestSite();
     expect(cardText({ kind: 'site' }, site, 'name.github.io').text).toEqual({ label: 'Some University', title: 'Test Person', subtitle: 'A tagline', footer: 'name.github.io' });
     expect(cardText({ kind: 'item', slug: 'a-project' }, site, '').text).toEqual({ label: 'Project · 25 October 2025', title: 'A project', subtitle: '', footer: 'Test Person' });
-    expect(cardText({ kind: 'section', section: 'research' }, site, '').text).toEqual({ label: 'Test Person', title: 'Research', subtitle: '1 item', footer: '' });
+    expect(cardText({ kind: 'section', section: 'projects' }, site, '').text).toEqual({ label: 'Test Person', title: 'Projects', subtitle: '1 item', footer: '' });
     // Something that is not there falls back to the site's card.
     expect(cardText({ kind: 'item', slug: 'gone' }, site, '').text.title).toBe('Test Person');
-    expect(cardKey({ kind: 'section', section: 'igem' })).toBe('section-igem');
+    expect(cardKey({ kind: 'section', section: 'courses' })).toBe('section-courses');
   });
 
   it("use an item's own picture when it has one", async () => {

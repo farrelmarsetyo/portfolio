@@ -3,7 +3,7 @@
 // Farrel: you do not need to open this file.
 //
 //   <App />                          in the browser (see main.tsx)
-//   <App initialPath="/igem/" />     while prerendering: the address to show,
+//   <App initialPath="/courses/" />     while prerendering: the address to show,
 //                                    without the site's base path
 //
 // Rendering it needs no browser: renderToString(<App initialPath="…" />) gives
@@ -25,7 +25,7 @@ configureProteinDefaults({
 });
 
 export interface AppProps {
-  /** The address to show first, without the base path: "/", "/igem/", "/igem/igem-2025/". */
+  /** The address to show first, without the base path: "/", "/projects/", "/projects/igem-2025/". */
   initialPath?: string;
 }
 

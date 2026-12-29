@@ -10,7 +10,7 @@ export function testItem(slug: string, more: Partial<SiteItem> = {}): SiteItem {
   return {
     slug,
     file: `projects/${slug}.md`,
-    section: 'research',
+    section: 'projects',
     type: 'project',
     title: slug,
     date: { raw: '2025-10', year: 2025, month: 10, sortKey: 20251000, display: 'October 2025' },
@@ -23,7 +23,7 @@ export function testItem(slug: string, more: Partial<SiteItem> = {}): SiteItem {
     pdbId: null,
     featured: false,
     html: '',
-    path: `/research/${slug}`,
+    path: `/projects/${slug}`,
     ...more,
   };
 }
@@ -52,7 +52,7 @@ export const TEST_ITEMS: SiteItem[] = [
     date: { raw: '2023-05-02', year: 2023, month: 5, day: 2, sortKey: 20230502, display: '2 May 2023' },
     path: '/publications/nanosystems',
   }),
-  testItem('igem-2025', { title: 'iGEM 2025: Gold Medal', section: 'igem', type: 'igem', path: '/igem/igem-2025' }),
+  testItem('igem-2025', { title: 'iGEM 2025: Gold Medal', section: 'courses', type: 'course', path: '/courses/igem-2025' }),
   testItem('poster', { title: 'Poster prize', section: 'talks-and-awards', type: 'award', path: '/talks-and-awards/poster' }),
 ];
 
@@ -61,9 +61,9 @@ export function testInput(more: Partial<CommandInput> = {}): CommandInput {
   return {
     sections: [
       section('home', 'Home', '/', 0),
-      section('research', 'Research', '/research', 2),
+      section('projects', 'Research', '/projects', 2),
       section('publications', 'Publications', '/publications', 1),
-      section('igem', 'iGEM', '/igem', 1),
+      section('courses', 'iGEM', '/courses', 1),
       section('talks-and-awards', 'Talks & awards', '/talks-and-awards', 1),
       section('about', 'About', '/about', 2),
       section('contact', 'Contact', '/contact', 2),

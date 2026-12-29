@@ -36,7 +36,7 @@ export function itemBySlug(slug: string): SiteItem | undefined {
   return bySlug.get(slug);
 }
 
-/** The item at this route, e.g. "/igem/igem-2025". */
+/** The item at this route, e.g. "/projects/igem-2025". */
 export function itemByPath(path: string): SiteItem | undefined {
   const clean = path.replace(/\/+$/, '');
   return site.items.find((item) => item.path === clean);
@@ -80,7 +80,7 @@ export function section(id: SectionId): MenuSection | undefined {
  */
 export const fill = fillLabel;
 
-/** The name of a kind of item as a card shows it ("iGEM project"), from wording.yml. */
+/** The name of a kind of item as a card shows it ("Project"), from wording.yml. */
 export function typeName(type: ItemType): string {
   return site.wording.types[type];
 }
@@ -113,7 +113,7 @@ export function countLabel(count: number): string {
   return fill(count === 1 ? countOne : countMany, { count });
 }
 
-/** The small grey line of a card: "iGEM project · October 2025", from wording.yml. */
+/** The small grey line of a card: "Project · October 2025", from wording.yml. */
 export function metaLine(item: SiteItem): string {
   return fill(site.wording.content.metaLine, { type: typeName(item.type), date: item.date.display });
 }
